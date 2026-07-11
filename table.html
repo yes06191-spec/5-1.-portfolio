@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"></button>
+    <nav id="site-menu" class="site-menu" hidden>
+      <a href="#">about</a>
+      <a href="#">works</a>
+      <a href="#">shop</a>
+    </nav>
+    <a href="index.html" class="logo">Yoo</a>
+  </header>
+
+  <div class="decoration-circles" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="page-header">
+      <nav class="nav-title" aria-label="Main navigation">
+        <a href="chair.html" class="word-link">chair</a>
+        <span class="nav-sep">&amp;</span>
+        <a href="table.html" class="word-link is-active">table</a>
+        <span class="nav-sep">&amp;</span>
+        <a href="shelves.html" class="word-link">shelves</a>
+      </nav>
+      <ul class="sub-list">
+        <li><a href="table.html">table 1</a></li>
+        <li><a href="table.html">table 2</a></li>
+        <li><a href="table.html">table 3</a></li>
+        <li><a href="table.html">table 4</a></li>
+        <li><a href="table.html">table 5</a></li>
+      </ul>
+    </header>
+
+    <main class="page-main">
+      <figure class="illustration" aria-label="table">
+        <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+          <title>table</title>
+          <line x1="40" y1="90" x2="160" y2="90" stroke="#000" stroke-width="1.5"/>
+          <line x1="55" y1="90" x2="55" y2="210" stroke="#000" stroke-width="1.5"/>
+          <line x1="145" y1="90" x2="145" y2="210" stroke="#000" stroke-width="1.5"/>
+          <line x1="48" y1="94" x2="48" y2="210" stroke="#000" stroke-width="1.5"/>
+          <line x1="152" y1="94" x2="152" y2="210" stroke="#000" stroke-width="1.5"/>
+        </svg>
+      </figure>
+    </main>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="decoration.js"></script>
+</body>
+</html>
