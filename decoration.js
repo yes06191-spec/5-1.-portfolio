@@ -54,7 +54,7 @@ function initDecorations() {
   }
 
   function renderCircles() {
-    const size = logo.offsetWidth;
+    const size = logo.offsetWidth * 1.7;
     if (!size) return;
 
     const count = 9;
