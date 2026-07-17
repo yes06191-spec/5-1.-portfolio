@@ -10,32 +10,20 @@ function seededRandom(seed) {
 function initDecorations() {
   const container = document.querySelector(".decoration-circles");
   const logo = document.querySelector(".logo");
-  const menuToggle = document.querySelector(".menu-toggle");
 
   if (!container || !logo) return;
 
   function getBlockedZones(size) {
     const zones = [];
-    const logo = document.querySelector(".logo");
-    const menuToggle = document.querySelector(".menu-toggle");
+    const logoEl = document.querySelector(".logo");
 
-    if (logo) {
-      const logoRect = logo.getBoundingClientRect();
+    if (logoEl) {
+      const logoRect = logoEl.getBoundingClientRect();
       zones.push({
         x: logoRect.left - size * 0.4,
         y: logoRect.top - size * 0.3,
         width: logoRect.width + size * 0.8,
-        height: logoRect.height + size * 0.6,
-      });
-    }
-
-    if (menuToggle) {
-      const rect = menuToggle.getBoundingClientRect();
-      zones.push({
-        x: rect.left - size * 0.3,
-        y: rect.top - size * 0.3,
-        width: rect.width + size * 0.6,
-        height: rect.height + size * 1.8,
+        height: logoRect.height + size * 2.2,
       });
     }
 

@@ -1,16 +1,8 @@
 function initSiteMenu() {
-  const toggle = document.querySelector(".menu-toggle");
+  const toggle = document.querySelector(".logo");
   const menu = document.querySelector(".site-menu");
-  const logo = document.querySelector(".logo");
 
-  if (!toggle || !menu || !logo) return;
-
-  function syncMenuButtonSize() {
-    const size = logo.offsetWidth;
-    toggle.style.width = `${size}px`;
-    toggle.style.height = `${size}px`;
-    document.documentElement.style.setProperty("--menu-size", `${size}px`);
-  }
+  if (!toggle || !menu) return;
 
   function closeMenu() {
     menu.hidden = true;
@@ -34,7 +26,7 @@ function initSiteMenu() {
 
   document.addEventListener("click", (event) => {
     if (menu.hidden) return;
-    if (!event.target.closest(".menu-toggle") && !event.target.closest(".site-menu")) {
+    if (!event.target.closest(".logo") && !event.target.closest(".site-menu")) {
       closeMenu();
     }
   });
@@ -42,13 +34,6 @@ function initSiteMenu() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
   });
-
-  syncMenuButtonSize();
-  window.addEventListener("resize", syncMenuButtonSize);
-
-  if (document.fonts) {
-    document.fonts.ready.then(syncMenuButtonSize);
-  }
 }
 
 initSiteMenu();
