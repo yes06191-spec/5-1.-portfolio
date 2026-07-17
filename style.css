@@ -30,9 +30,9 @@ a {
   --header-top: 2.5rem;
   --header-side: 2rem;
   --logo-size: clamp(1.25rem, 3vw, 1.75rem);
-  --header-gap: 0.5rem;
+  --logo-color: #eb4428;
   --sans-size: 12px;
-  --header-height: calc(var(--header-top) + var(--logo-size) + var(--header-gap) + var(--menu-size, var(--logo-size)) + 1.5rem);
+  --header-height: calc(var(--header-top) + var(--logo-size) + 1.5rem);
 }
 
 @font-face {
@@ -58,7 +58,6 @@ a {
 }
 
 .site-header > .logo,
-.site-header > .menu-toggle,
 .site-header > .site-menu {
   pointer-events: auto;
 }
@@ -67,28 +66,21 @@ a {
   position: absolute;
   top: var(--header-top);
   left: var(--header-side);
-  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
-  font-size: var(--logo-size);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: #000;
-}
-
-.menu-toggle {
-  position: absolute;
-  top: calc(var(--header-top) + var(--logo-size) + var(--header-gap));
-  left: var(--header-side);
   padding: 0;
   border: none;
-  border-radius: 50%;
-  background: #000;
+  background: none;
   cursor: pointer;
+  font-family: Futura, "Futura PT", "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: var(--logo-size);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--logo-color);
 }
 
 .site-menu {
   position: absolute;
-  top: calc(var(--header-top) + var(--logo-size) + var(--header-gap) + var(--menu-size, var(--logo-size)) + 0.75rem);
+  top: calc(var(--header-top) + var(--logo-size) + 0.75rem);
   left: var(--header-side);
   display: flex;
   flex-direction: column;
