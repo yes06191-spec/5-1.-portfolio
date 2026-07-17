@@ -30,6 +30,9 @@ a {
   --header-top: 2.5rem;
   --header-side: 2rem;
   --logo-size: clamp(1.25rem, 3vw, 1.75rem);
+  --header-gap: 0.5rem;
+  --sans-size: 12px;
+  --header-height: calc(var(--header-top) + var(--logo-size) + var(--header-gap) + var(--menu-size, var(--logo-size)) + 1.5rem);
 }
 
 @font-face {
@@ -49,7 +52,7 @@ a {
   top: 0;
   left: 0;
   right: 0;
-  height: calc(var(--header-top) + var(--logo-size) + 1rem);
+  height: var(--header-height);
   z-index: 100;
   pointer-events: none;
 }
@@ -63,19 +66,18 @@ a {
 .logo {
   position: absolute;
   top: var(--header-top);
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: "Helvetica Rounded LT Std", "Helvetica Rounded", "Arial Rounded MT Bold", sans-serif;
+  left: var(--header-side);
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
   font-size: var(--logo-size);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
   color: #000;
 }
 
 .menu-toggle {
   position: absolute;
-  top: var(--header-top);
+  top: calc(var(--header-top) + var(--logo-size) + var(--header-gap));
   left: var(--header-side);
   padding: 0;
   border: none;
@@ -86,11 +88,12 @@ a {
 
 .site-menu {
   position: absolute;
-  top: calc(var(--header-top) + var(--menu-size, var(--logo-size)) + 0.75rem);
+  top: calc(var(--header-top) + var(--logo-size) + var(--header-gap) + var(--menu-size, var(--logo-size)) + 0.75rem);
   left: var(--header-side);
   display: flex;
   flex-direction: column;
   gap: 0.2em;
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
   font-size: var(--logo-size);
   letter-spacing: -0.02em;
   line-height: 1.3;
@@ -172,7 +175,7 @@ a {
 }
 
 .page-header {
-  padding: calc(var(--header-top) + var(--logo-size) + 2rem) 2rem 0;
+  padding: var(--header-height) 2rem 0;
 }
 
 .nav-title {
@@ -237,4 +240,44 @@ a {
 .illustration svg {
   width: min(280px, 60vw);
   height: auto;
+}
+
+.sans-label {
+  font-family: "Helvetica Rounded LT Std", "Helvetica Rounded", "Arial Rounded MT Bold", sans-serif;
+  font-size: var(--sans-size);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.about-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: calc(var(--header-height) + 1rem) 2rem 2rem;
+  gap: 1.25rem;
+}
+
+.about-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  flex-wrap: wrap;
+}
+
+.about-gallery img {
+  display: block;
+  height: min(300px, 36vh);
+  width: auto;
+  max-width: min(260px, 28vw);
+  object-fit: cover;
+}
+
+.about-and {
+  flex-shrink: 0;
 }
