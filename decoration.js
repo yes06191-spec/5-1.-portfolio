@@ -16,6 +16,18 @@ function initDecorations() {
 
   function getBlockedZones(size) {
     const zones = [];
+    const logo = document.querySelector(".logo");
+    const menuToggle = document.querySelector(".menu-toggle");
+
+    if (logo) {
+      const logoRect = logo.getBoundingClientRect();
+      zones.push({
+        x: logoRect.left - size * 0.4,
+        y: logoRect.top - size * 0.3,
+        width: logoRect.width + size * 0.8,
+        height: logoRect.height + size * 0.6,
+      });
+    }
 
     if (menuToggle) {
       const rect = menuToggle.getBoundingClientRect();
