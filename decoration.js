@@ -13,6 +13,8 @@ function initDecorations() {
 
   if (!container || !logo) return;
 
+  const isWorksPage = document.body.classList.contains("works-page");
+
   function getBlockedZones(size) {
     const zones = [];
     const logoEl = document.querySelector(".logo");
@@ -44,7 +46,7 @@ function initDecorations() {
   function applyFloatMotion(circle, random) {
     const driftX = (random() - 0.5) * 48;
     const driftY = (random() - 0.5) * 48;
-    const duration = 10 + random() * 14;
+    const duration = (10 + random() * 14) / 1.5;
     const delay = random() * 6;
 
     circle.style.setProperty("--drift-x", `${driftX.toFixed(1)}px`);
@@ -54,13 +56,16 @@ function initDecorations() {
   }
 
   function renderCircles() {
-    const size = logo.offsetWidth * 0.6;
+    const size = logo.offsetWidth * 0.6 * 1.3;
     if (!size) return;
 
-    const count = 9;
+    const count = isWorksPage ? 6 : 9;
     const margin = 24;
     const headerSpace = 96;
-    const minCenterDistance = Math.min(window.innerWidth, window.innerHeight) * 0.22;
+    const panelWidth = isWorksPage ? window.innerWidth * 0.3 : window.innerWidth;
+    const minCenterDistance = isWorksPage
+      ? Math.min(panelWidth, window.innerHeight) * 0.18
+      : Math.min(window.innerWidth, window.innerHeight) * 0.22;
     const seed = [...window.location.pathname].reduce((sum, char) => sum + char.charCodeAt(0), 0);
     const random = seededRandom(seed);
     const placed = [];
@@ -73,12 +78,13 @@ function initDecorations() {
       const motionRandom = seededRandom(seed + i * 991);
 
       for (let attempt = 0; attempt < 60; attempt += 1) {
-        const x = margin + random() * (window.innerWidth - size - margin * 2);
+        const x = margin + random() * (panelWidth - size - margin * 2);
         const y = headerSpace + random() * (window.innerHeight - size - headerSpace - margin);
         const centerX = x + size / 2;
         const centerY = y + size / 2;
+        const compareCenterX = isWorksPage ? panelWidth / 2 : window.innerWidth / 2;
         const distanceFromCenter = Math.hypot(
-          centerX - window.innerWidth / 2,
+          centerX - compareCenterX,
           centerY - window.innerHeight / 2
         );
 
