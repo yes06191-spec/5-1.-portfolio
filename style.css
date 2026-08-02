@@ -113,6 +113,18 @@ a {
   position: absolute;
   border-radius: 50%;
   background: #000;
+  animation: decoration-float ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes decoration-float {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(var(--drift-x, 18px), var(--drift-y, 14px));
+  }
 }
 
 .home,

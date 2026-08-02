@@ -41,8 +41,20 @@ function initDecorations() {
     });
   }
 
+  function applyFloatMotion(circle, random) {
+    const driftX = (random() - 0.5) * 48;
+    const driftY = (random() - 0.5) * 48;
+    const duration = 10 + random() * 14;
+    const delay = random() * 6;
+
+    circle.style.setProperty("--drift-x", `${driftX.toFixed(1)}px`);
+    circle.style.setProperty("--drift-y", `${driftY.toFixed(1)}px`);
+    circle.style.animationDuration = `${duration.toFixed(1)}s`;
+    circle.style.animationDelay = `${delay.toFixed(1)}s`;
+  }
+
   function renderCircles() {
-    const size = logo.offsetWidth * 1.7;
+    const size = logo.offsetWidth * 0.6;
     if (!size) return;
 
     const count = 9;
@@ -58,6 +70,7 @@ function initDecorations() {
 
     for (let i = 0; i < count; i += 1) {
       let position = null;
+      const motionRandom = seededRandom(seed + i * 991);
 
       for (let attempt = 0; attempt < 60; attempt += 1) {
         const x = margin + random() * (window.innerWidth - size - margin * 2);
@@ -89,6 +102,7 @@ function initDecorations() {
       circle.style.height = `${size}px`;
       circle.style.left = `${position.x}px`;
       circle.style.top = `${position.y}px`;
+      applyFloatMotion(circle, motionRandom);
       container.appendChild(circle);
     }
   }
