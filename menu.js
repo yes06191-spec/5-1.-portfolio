@@ -1,5 +1,5 @@
 function initSiteMenu() {
-  const toggle = document.querySelector(".logo");
+  const toggle = document.querySelector("button.logo");
   const menu = document.querySelector(".site-menu");
 
   if (!toggle || !menu) return;
@@ -26,7 +26,7 @@ function initSiteMenu() {
 
   document.addEventListener("click", (event) => {
     if (menu.hidden) return;
-    if (!event.target.closest(".logo") && !event.target.closest(".site-menu")) {
+    if (!event.target.closest("button.logo") && !event.target.closest(".site-menu")) {
       closeMenu();
     }
   });
