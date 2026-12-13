@@ -35,7 +35,29 @@
       font: inherit;
       background: white;
     }
-    .about-main .sans-label { font-family: inherit; }
+    .profile {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: clamp(18px, 3.5vh, 34px);
+      padding: 5rem 1rem calc(5rem + 12svh);
+      text-align: center;
+      color: #0866df;
+    }
+    .profile img {
+      width: min(56vw, 30vh, 250px);
+      height: auto;
+    }
+    .profile h1 {
+      position: relative;
+      background: white;
+      box-shadow: 0 0 0 14px white;
+      letter-spacing: -.025em;
+      font: 400 clamp(22px, 3.4vh, 32px)/1.16 Inter, Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+    .profile span { display: block; font-size: .9em; }
   </style>
 </head>
 <body>
@@ -49,11 +71,8 @@
   </header>
 
   <div class="decoration-circles" aria-hidden="true"></div>
-  <main class="about-main">
-    <p class="sans-label">Yoo archive</p>
-    <div class="about-gallery">
-      <img src="images/about-1.png" alt="Polka dot room installation">
-    </div>
+  <main class="profile">
+    <h1>YooYoo<span lang="ja">ゆうゆう</span></h1>
   </main>
   <script src="menu.js"></script>
   <script src="decoration.js"></script>
