@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>stills · YooYoo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #fff; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
+    .intro {
+      position: absolute;
+      z-index: 10;
+      top: 1rem;
+      left: min(25%, max(1rem, 100% - 12rem));
+      font-size: 13px;
+      letter-spacing: -0.025em;
+      line-height: 1.4;
+    }
+    .intro .logo {
+      position: static;
+      display: block;
+      width: calc(2 * var(--logo-size));
+      font: inherit;
+      color: inherit;
+      letter-spacing: inherit;
+      font-weight: 500;
+      text-align: left;
+    }
+    .intro .site-menu {
+      top: calc(100% + 0.7em);
+      left: 0;
+      font: inherit;
+      gap: 0;
+      background: white;
+    }
+    .profile {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: clamp(18px, 3.5vh, 34px);
+      padding: 5rem 1rem calc(5rem + 12svh);
+      text-align: center;
+      color: #0866df;
+    }
+    .profile h1 {
+      position: relative;
+      background: white;
+      box-shadow: 0 0 0 14px white;
+      letter-spacing: -.025em;
+      font: 400 13px/1.16 Inter, Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+    .profile span { display: block; }
+    .intro .site-menu a { padding: 4px 10px 4px 0; }
+    .intro .site-menu a:is(:hover, :focus-visible) { color: #0866df; opacity: 1; }
+    .intro .site-menu a { padding: 4px 10px 4px 0; }
+    .intro .site-menu a:is(:hover, :focus-visible) { color: #0866df; opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="intro">
+    <button type="button" class="logo" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">yooyoo</button>
+    <nav id="site-menu" class="site-menu" hidden>
+      <a href="index.html">home</a>
+      <a href="about.html">about</a>
+      <a href="furniture.html">furniture</a>
+      <a href="prototypes.html">prototypes</a>
+    </nav>
+  </header>
+
+  <div class="decoration-circles" aria-hidden="true"></div>
+  <main class="profile">
+    <h1>stills<span lang="ja">写真</span></h1>
+  </main>
+  <script src="menu.js"></script>
+  <script src="decoration.js"></script>
+</body>
+</html>
