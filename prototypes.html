@@ -103,12 +103,11 @@
     const step = () => photos[1].offsetLeft - photos[0].offsetLeft;
     const start = () => Math.round(strip.scrollLeft / step());
     const count = () => Math.round((strip.clientWidth + 12) / step());
-    const pad = n => String(n).padStart(2,'0');
     function update() {
       if (!strip.clientWidth) return;
       const first = start()+1;
-      const range = count()>1 ? pad(first)+'–'+pad(first+count()-1) : pad(first);
-      document.querySelector('output').value = range+' / '+photos.length;
+      const range = count() > 1 ? first + '–' + (first + count() - 1) : first;
+      document.querySelector('output').value = range + '/' + photos.length;
     }
     function move(delta) {
       const positions = photos.length-count()+1;
