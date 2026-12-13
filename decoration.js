@@ -1,3 +1,142 @@
+function connectDots(container) {
+  const style = document.createElement("style");
+  style.textContent = `
+    .decoration-circle, .decoration-circle::after {
+      touch-action: none;
+    }
+    .decoration-circle::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    .decoration-circle.selected { outline: 1px solid #0866df; outline-offset: 3px; }
+    .decoration-circles ~ :is(.page,.works-layout) { pointer-events: none; }
+    .decoration-circles ~ :is(.page,.works-layout) :is(a,button,img,svg) { pointer-events: auto; }
+    .decoration-circles ~ main:not(.intro),
+    .decoration-circles ~ main details { pointer-events: none; }
+    .decoration-circles ~ main :is(a,button,summary,.strip,img,h1,.details,.controls) { pointer-events: auto; }
+  `;
+  document.head.append(style);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:black;stroke-width:1";
+  const edges = new Map();
+  let dots = [], drag, selected, frame;
+
+  function line() {
+    const el = document.createElementNS(ns, "line");
+    svg.append(el);
+    return el;
+  }
+
+  function center(dot) {
+    const r = dot.getBoundingClientRect();
+    return {x:r.left+r.width/2, y:r.top+r.height/2};
+  }
+
+  function nearest(point, radius = 24) {
+    let hit;
+    dots.forEach((dot,i) => {
+      const p = center(dot);
+      const d = Math.hypot(point.x-p.x,point.y-p.y);
+      if (d < radius) { radius = d; hit = i; }
+    });
+    return hit;
+  }
+
+  function draw(el,a,b) {
+    el.setAttribute("x1",a.x);
+    el.setAttribute("y1",a.y);
+    el.setAttribute("x2",b.x);
+    el.setAttribute("y2",b.y);
+  }
+
+  function paint() {
+    frame = null;
+    if (!edges.size && !drag) return;
+    const points = dots.map(center);
+    for (const {el,a,b} of edges.values()) draw(el,points[a],points[b]);
+    if (drag) draw(drag.el,points[drag.a],points[drag.b] || drag.point);
+    frame = requestAnimationFrame(paint);
+  }
+
+  function select(i) {
+    dots[selected]?.classList.remove("selected");
+    selected = i;
+    dots[i]?.classList.add("selected");
+  }
+
+  function cancel() {
+    drag?.el.remove();
+    drag = null;
+    select(undefined);
+  }
+
+  function toggle(a,b) {
+    const key = [Math.min(a,b),Math.max(a,b)].join("-");
+    if (edges.has(key)) {
+      edges.get(key).el.remove();
+      edges.delete(key);
+    } else {
+      edges.set(key,{a,b,el:line()});
+    }
+  }
+
+  container.addEventListener("pointerdown", e => {
+    if (drag || !e.isPrimary || e.button !== 0) return;
+    const point = {x:e.clientX,y:e.clientY};
+    const a = nearest(point);
+    if (a === undefined) return;
+    e.preventDefault();
+    container.setPointerCapture(e.pointerId);
+    drag = {id:e.pointerId,a,point,start:point,el:line()};
+    if (!frame) paint();
+  });
+  container.addEventListener("pointermove", e => {
+    if (drag?.id !== e.pointerId) return;
+    drag.point = {x:e.clientX,y:e.clientY};
+    drag.b = nearest(drag.point);
+    if (drag.b === drag.a) drag.b = undefined;
+  });
+  container.addEventListener("pointerup", e => {
+    if (drag?.id !== e.pointerId) return;
+    const {a,start} = drag;
+    const b = nearest({x:e.clientX,y:e.clientY});
+    if (b !== undefined && b !== a) {
+      toggle(a,b);
+      select(undefined);
+    } else if (Math.hypot(start.x-e.clientX,start.y-e.clientY)<8) {
+      if (selected !== undefined && selected !== a) toggle(selected,a);
+      select(selected === undefined ? a : undefined);
+    } else select(undefined);
+    drag.el.remove();
+    drag = null;
+  });
+  container.addEventListener("lostpointercapture", e => {
+    if (drag?.id === e.pointerId) cancel();
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!container.contains(e.target)) select(undefined);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") cancel();
+  });
+  return () => {
+    cancel();
+    container.prepend(svg);
+    dots = Array.from(container.querySelectorAll(".decoration-circle"));
+    for (const [key,edge] of edges) {
+      if (!dots[edge.a] || !dots[edge.b]) {
+        edge.el.remove();
+        edges.delete(key);
+      }
+    }
+  };
+}
+
 function seededRandom(seed) {
   let state = seed;
 
@@ -55,6 +194,8 @@ function initDecorations() {
     circle.style.animationDelay = `${delay.toFixed(1)}s`;
   }
 
+  const refreshDots = connectDots(container);
+
   function renderCircles() {
     const size = logo.offsetWidth * 0.6 * 1.3 / 3;
     if (!size) return;
@@ -111,6 +252,7 @@ function initDecorations() {
       applyFloatMotion(circle, motionRandom);
       container.appendChild(circle);
     }
+    refreshDots();
   }
 
   renderCircles();
