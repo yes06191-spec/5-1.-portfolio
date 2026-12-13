@@ -6,16 +6,17 @@
   <title>yooyoo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    body { background: #fff; }
+    body { background: #fff; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
     .intro {
       position: absolute;
       z-index: 1;
       top: 1rem;
       left: min(25%, max(1rem, 100% - 12rem));
-      font-size: 9.25pt;
+      font-size: 13px;
+      letter-spacing: -0.025em;
       line-height: 1.4;
     }
     .intro .logo {
@@ -24,7 +25,8 @@
       width: calc(2 * var(--logo-size));
       font: inherit;
       color: inherit;
-      letter-spacing: normal;
+      letter-spacing: inherit;
+      font-weight: 500;
       text-align: left;
     }
     .intro .site-menu {
