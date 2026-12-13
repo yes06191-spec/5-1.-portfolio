@@ -36,29 +36,36 @@
       gap: 0;
       background: white;
     }
-    .profile {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      justify-items: center;
-      align-content: center;
-      gap: clamp(18px, 3.5vh, 34px);
-      padding: 5rem 1rem calc(5rem + 12svh);
-      text-align: center;
-      color: #0866df;
-    }
-    .profile h1 {
-      position: relative;
-      background: white;
-      box-shadow: 0 0 0 14px white;
-      letter-spacing: -.025em;
-      font: 400 13px/1.16 Inter, Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
-    }
-    .profile span { display: block; }
     .intro .site-menu a { padding: 4px 10px 4px 0; }
-    .intro .site-menu a:is(:hover, :focus-visible) { color: #0866df; opacity: 1; }
-    .intro .site-menu a { padding: 4px 10px 4px 0; }
-    .intro .site-menu a:is(:hover, :focus-visible) { color: #0866df; opacity: 1; }
+    .intro .site-menu a:is(:hover,:focus-visible) { color:#0866df; opacity:1; }
+    main {
+      width:min(90vw, 136vh, 1450px);
+      margin:auto;
+      min-height:100svh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:76px 0 52px;
+      position:relative;
+      font-size:13px;
+      letter-spacing:-.025em;
+    }
+    h1,summary,.controls { background:white; width:fit-content; }
+    h1 { font:inherit; color:#0866df; padding-bottom:4px; }
+    summary { cursor:pointer; list-style:none; padding:6px 0 12px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:" +"; }
+    details[open] summary::after { content:" −"; }
+    .strip { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+    .strip::-webkit-scrollbar { display:none; }
+    .strip img { flex:0 0 calc((100% - 24px)/3); width:calc((100% - 24px)/3); aspect-ratio:3/4; scroll-snap-align:start; cursor:pointer; }
+    .controls { display:flex; align-items:center; margin:auto; font-variant-numeric:tabular-nums; }
+    .controls button { background:none; border:none; font:inherit; font-size:18px; width:44px; height:44px; cursor:pointer; color:inherit; }
+    .controls button:hover,summary:hover { color:#0866df; }
+    @media(max-width:660px) {
+      main { width:min(88vw,52svh); }
+      .strip img { width:100%; flex-basis:100%; }
+    }
   </style>
 </head>
 <body>
@@ -73,9 +80,56 @@
   </header>
 
   <div class="decoration-circles" aria-hidden="true"></div>
-  <main class="profile">
-    <h1>furniture<span lang="ja">家具</span></h1>
+  <main>
+    <h1>furniture <span lang="ja">家具</span></h1>
+    <details open>
+      <summary>wintrolley(26. 04.)</summary>
+      <div class="strip" tabindex="0" role="region" aria-label="Wine trolley">
+        <img src="images/wintrolley/1.webp" alt="Metal trolley beside a window" draggable="false">
+        <img src="images/wintrolley/2.webp" alt="Unpacking the trolley" draggable="false">
+        <img src="images/wintrolley/3.webp" alt="Ice in the inset cooler" draggable="false">
+        <img src="images/wintrolley/4.webp" alt="Trolley with the cabinet door open" draggable="false">
+        <img src="images/wintrolley/5.webp" alt="Dimensioned drawing of the trolley" draggable="false">
+        <img src="images/wintrolley/6.webp" alt="Trolley with stemware and an open cooler" draggable="false">
+      </div>
+      <div class="controls">
+        <button aria-label="Previous photograph">←</button>
+        <output aria-live="polite"></output>
+        <button aria-label="Next photograph">→</button>
+      </div>
+    </details>
   </main>
+  <script>
+    const strip = document.querySelector('.strip');
+    const photos = strip.children;
+    const [prev,next] = document.querySelectorAll('.controls button');
+    const step = () => photos[1].offsetLeft - photos[0].offsetLeft;
+    const start = () => Math.round(strip.scrollLeft / step());
+    const count = () => Math.round((strip.clientWidth + 12) / step());
+    function update() {
+      if (!strip.clientWidth) return;
+      const first = start()+1;
+      const range = count() > 1 ? first + '–' + (first + count() - 1) : first;
+      document.querySelector('output').value = range + '/' + photos.length;
+    }
+    function move(delta) {
+      const positions = photos.length-count()+1;
+      const index = (start()+delta+positions)%positions;
+      strip.scrollTo({left:index*step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+    prev.onclick = () => move(-1);
+    next.onclick = () => move(1);
+    strip.onclick = e => move(e.clientX < strip.getBoundingClientRect().left+strip.clientWidth/2 ? -1 : 1);
+    strip.onkeydown = e => {
+      if (['ArrowLeft','ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        move(e.key==='ArrowLeft' ? -1 : 1);
+      }
+    };
+    strip.addEventListener('scroll',update);
+    new ResizeObserver(update).observe(strip);
+    update();
+  </script>
   <script src="menu.js"></script>
   <script src="decoration.js"></script>
 </body>
