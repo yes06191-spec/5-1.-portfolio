@@ -36,29 +36,29 @@
       gap: 0;
       background: white;
     }
-    .profile {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      justify-items: center;
-      align-content: center;
-      gap: clamp(18px, 3.5vh, 34px);
-      padding: 5rem 1rem calc(5rem + 12svh);
-      text-align: center;
-      color: #0866df;
-    }
-    .profile h1 {
-      position: relative;
-      background: white;
-      box-shadow: 0 0 0 14px white;
-      letter-spacing: -.025em;
-      font: 400 13px/1.16 Inter, Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
-    }
-    .profile span { display: block; }
     .intro .site-menu a { padding: 4px 10px 4px 0; }
-    .intro .site-menu a:is(:hover, :focus-visible) { color: #0866df; opacity: 1; }
-    .intro .site-menu a { padding: 4px 10px 4px 0; }
-    .intro .site-menu a:is(:hover, :focus-visible) { color: #0866df; opacity: 1; }
+    .intro .site-menu a:is(:hover,:focus-visible) { color:#0866df; opacity:1; }
+    main {
+      width:min(90vw, 136vh, 1450px);
+      margin:auto;
+      min-height:100svh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:76px 0 52px;
+      position:relative;
+      font-size:13px;
+      letter-spacing:-.025em;
+    }
+    h1,summary,.controls { background:white; width:fit-content; }
+    h1 { font:inherit; color:#0866df; padding-bottom:4px; }
+    summary { cursor:pointer; list-style:none; padding:6px 0 12px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:" +"; }
+    details[open] summary::after { content:" −"; }
+    summary:is(:hover,:focus-visible) { color:#0866df; text-decoration:underline; text-underline-offset:.2em; }
+    details p { width:fit-content; background:white; color:#0866df; }
+    @media(max-width:660px) { main { width:min(88vw,52svh); } }
   </style>
 </head>
 <body>
@@ -73,8 +73,12 @@
   </header>
 
   <div class="decoration-circles" aria-hidden="true"></div>
-  <main class="profile">
-    <h1>prototypes<span lang="ja">試作</span></h1>
+  <main>
+    <h1>prototypes <span lang="ja">試作</span></h1>
+    <details>
+      <summary>wash + store</summary>
+      <p>3D printing</p>
+    </details>
   </main>
   <script src="menu.js"></script>
   <script src="decoration.js"></script>
