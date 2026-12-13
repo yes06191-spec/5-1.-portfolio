@@ -59,7 +59,7 @@ function initDecorations() {
     const size = logo.offsetWidth * 0.6 * 1.3 / 3;
     if (!size) return;
 
-    const count = isWorksPage ? 12 : 18;
+    const count = isWorksPage ? 24 : 36;
     const margin = 24;
     const headerSpace = 96;
     const panelWidth = isWorksPage ? window.innerWidth * 0.3 : window.innerWidth;
