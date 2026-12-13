@@ -367,3 +367,8 @@ a {
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
+
+main > h1:has(> span[lang="ja"]) {
+  text-decoration: underline 1px;
+  text-underline-offset: 2px;
+}
