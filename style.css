@@ -357,3 +357,13 @@ a {
 .works-page .decoration-circles {
   width: 30%;
 }
+
+.intro .site-menu {
+  color: #0866df;
+}
+
+.intro .site-menu a:is(:hover, :focus-visible, :active, [aria-current="page"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
